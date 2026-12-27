@@ -11,3 +11,10 @@
 - REQ-IOS-001 — по решению пользователя целевая версия для первого выпуска на iPhone — **iOS 27**. Обновлены [прототип](../../backlog/tasks-ready/TASK-001-ios-avar-keyboard.md), [запись](../../backlog/risky/TASK-002-ios-russian-dictation.md), [подключение модели](../../backlog/needs-clarification/TASK-009-avar-recognition-module.md) и проверки [русской](../../backlog/tasks-ready/TASK-003-ios-messenger-check.md) и [аварской](../../backlog/tasks-ready/TASK-010-ios-avar-dictation-check.md) диктовки.
 
 Реализация требований ещё не начата.
+
+### Уточнение версии iOS для TASK-001
+
+По решению пользователя в REQ-IOS-001 зафиксирована **iOS 27.3** для
+[прототипа ручного ввода](../../backlog/tasks-ready/TASK-001-ios-avar-keyboard.md).
+Обновлены критерии приёмки и [план проверки](../../backlog/implementation-plans/TASK-001-ios-avar-keyboard.plan.md).
+Минимальная поддерживаемая версия продукта не установлена.
