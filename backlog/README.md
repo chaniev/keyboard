@@ -1,5 +1,7 @@
 # Бэклог keyboard
 
+[Очередность задач по диктовке](logs/triage-log.md) · [Исходный план](processed/whatsapp_telegram_voice_input_api.md) · [Требования](../docs/requirements/01-диктовка.md)
+
 ## Команды в чате
 
 | Запрос | Что произойдёт |

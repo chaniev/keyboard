@@ -1,3 +1,21 @@
+---
+status: processed
+processed_at: 2026-12-28 00:41
+generated_tasks:
+  - TASK-001-ios-avar-keyboard.md
+  - TASK-002-ios-russian-dictation.md
+  - TASK-003-ios-messenger-check.md
+  - TASK-004-android-avar-keyboard.md
+  - TASK-005-android-russian-dictation.md
+  - TASK-006-android-messenger-check.md
+  - TASK-007-avar-evaluation-set.md
+  - TASK-008-avar-model-comparison.md
+  - TASK-009-avar-recognition-module.md
+  - TASK-010-ios-avar-dictation-check.md
+  - TASK-011-android-avar-dictation-check.md
+updated_existing_tasks: []
+---
+
 # Аварская голосовая диктовка в WhatsApp и Telegram на iPhone и Android
 
 Дата проверки источников — 10 декабря 2026 года.

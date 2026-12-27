@@ -1,1 +1,13 @@
 # История изменений требований
+
+## 28.12.2026
+
+В [реестр диктовки](01-диктовка.md) перенесены решения из [исходного плана](../../backlog/processed/whatsapp_telegram_voice_input_api.md).
+
+- REQ-KBD-001 и REQ-KBD-002 — приняты аварская раскладка, ручная правка и отправка пользователем. Связаны с [первым прототипом](../../backlog/tasks-ready/TASK-001-ios-avar-keyboard.md) и [вставкой текста](../../backlog/risky/TASK-002-ios-russian-dictation.md).
+- REQ-ASR-001 — принята русская речь для [проверки iPhone](../../backlog/tasks-ready/TASK-003-ios-messenger-check.md) и [последующей проверки Android](../../backlog/tasks-ready/TASK-006-android-messenger-check.md).
+- REQ-ASR-002 — принят целевой аварский язык. Отдельно запланирована [оценка моделей](../../backlog/tasks-ready/TASK-008-avar-model-comparison.md).
+- REQ-ASR-003 — [обработка на сервере](../../backlog/needs-clarification/TASK-009-avar-recognition-module.md) остаётся предложением.
+- REQ-IOS-001 — по решению пользователя целевая версия для первого выпуска на iPhone — **iOS 27**. Обновлены [прототип](../../backlog/tasks-ready/TASK-001-ios-avar-keyboard.md), [запись](../../backlog/risky/TASK-002-ios-russian-dictation.md), [подключение модели](../../backlog/needs-clarification/TASK-009-avar-recognition-module.md) и проверки [русской](../../backlog/tasks-ready/TASK-003-ios-messenger-check.md) и [аварской](../../backlog/tasks-ready/TASK-010-ios-avar-dictation-check.md) диктовки.
+
+Реализация требований ещё не начата.
