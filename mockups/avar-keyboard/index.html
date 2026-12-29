@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Аварская клавиатура</title>
+  <link rel="stylesheet" href="keyboard.css">
+  <script defer src="keyboard.js"></script>
+</head>
+<body>
+  <svg class="symbols" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+    <symbol id="moon" viewBox="0 0 24 24"><path d="M21 13.2A9.3 9.3 0 0 1 10.8 3 9.25 9.25 0 1 0 21 13.2Z"/></symbol>
+    <symbol id="sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4.25"/><path d="M12 1.6v2.2m0 16.4v2.2M1.6 12h2.2m16.4 0h2.2M4.65 4.65l1.56 1.56m11.58 11.58 1.56 1.56m0-14.7-1.56 1.56M6.21 17.79l-1.56 1.56"/></symbol>
+    <symbol id="info" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9.25"/><path d="M10.9 11h1.25v5.5m-1.4 0h2.95"/><circle cx="12" cy="7.4" r="1.15" stroke="none" fill="currentColor"/></symbol>
+    <symbol id="close" viewBox="0 0 24 24"><path d="m6 6 12 12M6 18 18 6"/></symbol>
+    <symbol id="copy" viewBox="0 0 24 24"><rect x="8.2" y="8" width="12.5" height="13.5" rx="2.6"/><path d="M15.8 5v-.1a2.6 2.6 0 0 0-2.6-2.6H5.9a2.6 2.6 0 0 0-2.6 2.6v8.3a2.6 2.6 0 0 0 2.6 2.6"/></symbol>
+    <symbol id="done" viewBox="0 0 24 24"><path d="m4.2 12.4 5 5L20 6.5"/></symbol>
+    <symbol id="shift" viewBox="0 0 24 24"><path d="M7.4 20v-7H3.7a.84.84 0 0 1-.61-1.42l8.3-8.66a.85.85 0 0 1 1.22 0l8.3 8.66A.84.84 0 0 1 20.3 13h-3.7v7a1 1 0 0 1-1 1H8.4a1 1 0 0 1-1-1Z"/></symbol>
+    <symbol id="caps" viewBox="0 0 24 24"><path d="M8 16v-5H3.5L12 2l8.5 9H16v5Z" fill="currentColor"/><path d="M7.5 20.5h9" stroke-width="2.7"/></symbol>
+    <symbol id="erase" viewBox="0 0 24 24"><path d="M9.2 4h10.2A2.6 2.6 0 0 1 22 6.6v10.8a2.6 2.6 0 0 1-2.6 2.6H9.2c-1.1 0-1.7-.3-2.4-1.2L1.9 13a1.65 1.65 0 0 1 0-2l4.9-5.8C7.5 4.3 8.1 4 9.2 4Z"/><path d="m11.3 9.2 5.6 5.6m0-5.6-5.6 5.6"/></symbol>
+    <symbol id="enter" viewBox="0 0 24 24"><path d="M21.5 5.5v7a2 2 0 0 1-2 2H3M8 9.5l-5 5 5 5"/></symbol>
+    <symbol id="smile" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9.7"/><path d="M7.8 14.4a4.9 4.9 0 0 0 8.4 0"/><g fill="currentColor" stroke="none"><ellipse cx="8.7" cy="9.5" rx="1.15" ry="1.5"/><ellipse cx="15.3" cy="9.5" rx="1.15" ry="1.5"/></g></symbol>
+    <symbol id="globe" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9.75"/><ellipse cx="12" cy="12" rx="4.5" ry="9.75"/><path d="M2.8 9h18.4M2.8 15h18.4"/></symbol>
+    <symbol id="mic" viewBox="0 0 24 24"><rect x="8.3" y="1.8" width="7.4" height="13.1" rx="3.7"/><path d="M5 10.6v.7a7 7 0 0 0 14 0v-.7M12 18.5v3.7m-3 0h6"/></symbol>
+  </svg>
+  <header>
+    <h1>
+      <svg class="mountains" aria-hidden="true" viewBox="0 0 50 33" fill="currentColor">
+        <path d="M0 29 18 4l6.6 9.2-3.3 4.4L18 12l-2.2 6.9-2.5-.7L6.7 29Zm15.3 0L33 2l17 27h-7L33 10.6l.9 8.9-3.3-1.9L23.1 29Z"/>
+        <circle cx="6.3" cy="6.7" r="3.8"/>
+      </svg>
+      Аварская клавиатура
+    </h1>
+    <div class="tools">
+      <button id="theme" aria-label="Тёмная тема" title="Тёмная тема"><svg><use href="#moon"/></svg></button>
+      <button id="help" aria-label="О раскладке" title="О раскладке" aria-haspopup="dialog"><svg><use href="#info"/></svg></button>
+    </div>
+  </header>
+  <main>
+    <div class="editor">
+      <textarea id="draft" aria-label="Черновик" lang="av" inputmode="none" rows="1"
+        autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false"
+        placeholder="Введите текст">ВорчӀами! Дур иш кин бугеб?</textarea>
+      <button id="clear" aria-label="Очистить черновик" title="Очистить черновик"><svg><use href="#close"/></svg></button>
+      <button id="duplicate" aria-label="Скопировать текст" title="Скопировать текст"><svg><use href="#copy"/></svg><span>Скопировать</span></button>
+    </div>
+    <section class="keyboard" aria-label="Экранная клавиатура">
+      <div id="keys"></div>
+      <div class="utilities">
+        <button id="language" aria-label="Сменить раскладку" title="Сменить раскладку"><svg><use href="#globe"/></svg></button>
+        <button id="voice" aria-label="Диктовка недоступна в макете" title="Диктовка недоступна в макете"><svg><use href="#mic"/></svg></button>
+      </div>
+    </section>
+    <div id="notice" role="status"></div>
+  </main>
+  <dialog aria-labelledby="about">
+    <button id="dismiss" aria-label="Закрыть"><svg><use href="#close"/></svg></button>
+    <h2 id="about">Аварская раскладка</h2>
+    <p>Верхний ряд вводит сочетания одним нажатием. Синяя клавиша <b>Ӏ</b> вводит кириллическую палочку (U+04C0).</p>
+    <p>Удерживайте <b>е</b> для ввода <b>ё</b>. Нажмите Shift дважды, чтобы писать заглавными.</p>
+    <p>Глобус переключает аварскую и русскую раскладки без потери текста.</p>
+    <p>Макет не записывает голос и не отправляет сообщения.</p>
+  </dialog>
+</body>
+</html>
