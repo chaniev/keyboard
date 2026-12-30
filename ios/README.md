@@ -36,4 +36,4 @@ xcodebuild -project ios/AvarKeyboard.xcodeproj -scheme AvarKeyboard \
 
 Тест вводит текст через установленное расширение в поле приложения.
 Результаты для WhatsApp и Telegram фиксируются отдельно в
-[карточке TASK-001](../backlog/implementation/TASK-001-ios-avar-keyboard.md).
+[карточке TASK-001](../backlog/done/2026-12-29/TASK-001-ios-avar-keyboard.md).

@@ -1,7 +1,7 @@
 # Implementation Plan: TASK-001. Аварская клавиатура для ручного ввода на iPhone
 
 ## Metadata
-- source_task: /backlog/implementation/TASK-001-ios-avar-keyboard.md
+- source_task: /backlog/done/2026-12-29/TASK-001-ios-avar-keyboard.md
 - requirements: REQ-IOS-001 (implements), REQ-KBD-001 (implements), REQ-KBD-002 (constrains)
 - branch: feature/TASK-001-ios-avar-keyboard
 - readiness: yes
@@ -11,6 +11,9 @@
 - open_questions: none
 - dependencies: none
 - risk: low — ввод ограничен текущим тестовым черновиком, основные риски связаны с кодом палочки и удалением соседних букв
+
+## Итог
+По решению пользователя от 30.12.2026 [прототип ручного ввода](TASK-001-ios-avar-keyboard.md#completion) закрыт по результатам проверок на симуляторах. Проверки в чатах WhatsApp и Telegram пропущены. Ниже сохранён исходный план приёмки.
 
 ## Goal
 На симуляторе iPhone с **iOS 27.3** в каждом из двух приложений, WhatsApp и Telegram,
@@ -25,7 +28,7 @@
 
 ## Decision evidence
 - product: [Принятые требования к раскладке, черновику и iOS](/docs/requirements/01-диктовка.md) — owner: пользователь, владелец продукта; decision: на iPhone с iOS 27.3 пользователь сам выбирает аварскую клавиатуру, редактирует текст в WhatsApp и Telegram и управляет отправкой.
-- technical: [Постановка TASK-001](/backlog/implementation/TASK-001-ios-avar-keyboard.md) — owner: владелец задачи; decision: установить приложение с расширением клавиатуры, проверить доступность исходников «АВАР» и при их отсутствии сделать собственную раскладку с местом для микрофона.
+- technical: [Постановка TASK-001](/backlog/done/2026-12-29/TASK-001-ios-avar-keyboard.md) — owner: владелец задачи; decision: установить приложение с расширением клавиатуры, проверить доступность исходников «АВАР» и при их отсутствии сделать собственную раскладку с местом для микрофона.
 
 По уточнению пользователя от 28.12.2026 проверки TASK-001 проводить только на
 симуляторе iPhone без подключения физического устройства. Если мессенджеры

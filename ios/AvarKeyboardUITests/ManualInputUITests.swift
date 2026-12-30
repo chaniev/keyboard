@@ -11,7 +11,12 @@ final class ManualInputUITests: XCTestCase {
         let settings = XCUIApplication(bundleIdentifier: "com.apple.Preferences")
         settings.launch()
         settings.buttons["com.apple.settings.general"].firstMatch.tap()
-        settings.cells["Keyboard"].tap()
+        let keyboard = settings.buttons["com.apple.settings.general.keyboard"].firstMatch
+        if keyboard.exists {
+            keyboard.tap()
+        } else {
+            settings.cells["Keyboard"].tap()
+        }
         settings.cells["KEYBOARDS"].tap()
         let installed = settings.cells["org.avar.keyboard.extension"]
         if !installed.exists {
@@ -50,8 +55,18 @@ final class ManualInputUITests: XCTestCase {
         add(shot)
     }
 
+    private func switchAwayAndBack() {
+        let palochka = app.buttons["Палочка"]
+        XCTAssertTrue(palochka.wait(for: \.isHittable, toEqual: true, timeout: 3))
+        globe.tap()
+        XCTAssertTrue(palochka.waitForNonExistence(timeout: 3))
+        selectAvarKeyboard()
+        XCTAssertTrue(app.buttons["123"].wait(for: \.isHittable, toEqual: true, timeout: 3))
+    }
+
     func testDraftInSystemKeyboard() {
         continueAfterFailure = false
+        XCUIDevice.shared.orientation = .portrait
         app.launch()
         enableKeyboard()
         app.launch()
@@ -64,8 +79,15 @@ final class ManualInputUITests: XCTestCase {
             app.buttons[key].tap()
         }
         XCTAssertEqual(field.value as? String, "Привет! ")
-        for _ in 0..<5 { field.typeKey(.leftArrow, modifierFlags: []) }
-        selectAvarKeyboard()
+        // Use the text field's touch cursor, keeping the software keyboard active.
+        let font = UIFont.preferredFont(forTextStyle: .body)
+        func position(after prefix: NSString) -> XCUICoordinate {
+            let size = prefix.size(withAttributes: [.font: font])
+            return field.coordinate(withNormalizedOffset: .zero)
+                .withOffset(CGVector(dx: size.width, dy: size.height / 2))
+        }
+        position(after: "Привет! ").press(forDuration: 0.6, thenDragTo: position(after: "При"))
+        capture("Курсор")
         app.buttons["Палочка"].tap()
         XCTAssertEqual(field.value as? String, "ПриӀвет! ")
         capture("Палочка")
@@ -79,6 +101,19 @@ final class ManualInputUITests: XCTestCase {
         app.buttons["е"].press(forDuration: 0.6)
         XCTAssertEqual(field.value as? String, "Приёвет! ")
         app.buttons["Удалить"].tap()
+        switchAwayAndBack()
+        XCTAssertEqual(field.value as? String, "Привет! ")
+
+        app.buttons["Shift"].tap()
+        app.buttons["Гъ"].tap()
+        app.buttons["Shift"].doubleTap()
+        app.buttons["ГЪ"].tap()
+        app.buttons["ГӀ"].tap()
+        XCTAssertEqual(field.value as? String, "ПриГъГЪГӀвет! ")
+        capture("Фиксация регистра")
+        app.buttons["Снять фиксацию регистра"].tap()
+        for _ in 0..<6 { app.buttons["Удалить"].tap() }
+        XCTAssertEqual(field.value as? String, "Привет! ")
 
         XCUIDevice.shared.orientation = .landscapeLeft
         defer { XCUIDevice.shared.orientation = .portrait }
@@ -92,10 +127,10 @@ final class ManualInputUITests: XCTestCase {
         }
         let expected = "При" + pairs.joined() + "вет! "
         XCTAssertEqual(field.value as? String, expected)
-        globe.tap()
-        XCTAssertTrue(app.buttons["Палочка"].waitForNonExistence(timeout: 3))
-        selectAvarKeyboard()
+        capture("Ввод сочетаний")
+        switchAwayAndBack()
         XCTAssertEqual(field.value as? String, expected)
+        capture("Возврат к раскладке")
 
         for key in ["123", "#+=", "№", "Эмодзи", "❤️", "АБВ"] {
             app.buttons[key].tap()
