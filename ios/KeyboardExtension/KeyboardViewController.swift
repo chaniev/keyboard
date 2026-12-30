@@ -8,8 +8,6 @@ final class KeyboardViewController: UIInputViewController {
     private weak var activeButton: KeyButton?
     private var timer: Timer?
     private let globe = UIButton(type: .system)
-    private let microphone = UIButton(type: .system)
-    private let notice = UILabel()
 
     private var now: Int { Int(ProcessInfo.processInfo.systemUptime * 1_000) }
 
@@ -31,41 +29,32 @@ final class KeyboardViewController: UIInputViewController {
             height
         ])
 
-        for (button, image, key) in [(globe, "globe", Key.globe), (microphone, "mic.slash", .microphone)] {
-            button.setImage(UIImage(systemName: image, withConfiguration: UIImage.SymbolConfiguration(pointSize: 22)), for: .normal)
-            button.tintColor = Palette.ink
-            button.accessibilityLabel = keyboard.label(for: key)
-            keypad.addSubview(button)
-        }
+        let configuration = UIImage.SymbolConfiguration(pointSize: 22)
+        globe.setImage(UIImage(systemName: "globe", withConfiguration: configuration), for: .normal)
+        globe.tintColor = Palette.ink
+        globe.accessibilityLabel = keyboard.label(for: .globe)
         globe.addTarget(self, action: #selector(handleInputModeList(from:with:)), for: .allTouchEvents)
-        microphone.addTarget(self, action: #selector(showNotice), for: .touchUpInside)
-        notice.font = .systemFont(ofSize: 15, weight: .medium)
-        notice.adjustsFontSizeToFitWidth = true
-        notice.textColor = Palette.ink
-        notice.textAlignment = .center
-        notice.text = "Диктовка отключена"
-        notice.isAccessibilityElement = true
-        notice.isHidden = true
-        keypad.addSubview(notice)
+        keypad.addSubview(globe)
         render()
     }
 
     override func viewWillAppear(_ animated: Bool) {
         super.viewWillAppear(animated)
-        hasDictationKey = true
+        // Let iOS provide its own dictation key when available.
+        hasDictationKey = false
         synchronize()
     }
 
     override func viewWillDisappear(_ animated: Bool) {
         cancelInput()
-        hideNotice()
         super.viewWillDisappear(animated)
     }
 
     override func viewWillLayoutSubviews() {
         super.viewWillLayoutSubviews()
         globe.isHidden = !needsInputModeSwitchKey
-        height.constant = view.bounds.width > 550 ? 216 : 304
+        let keyHeight: CGFloat = view.bounds.width > 550 ? 172 : 260
+        height.constant = keyHeight + (globe.isHidden ? 0 : 44)
     }
 
     override func viewDidLayoutSubviews() {
@@ -73,7 +62,7 @@ final class KeyboardViewController: UIInputViewController {
         let area = keypad.bounds
         let landscape = area.width > 550
 
-        let utilities = min(44, area.height * 0.16)
+        let utilities: CGFloat = globe.isHidden ? 0 : 44
         let grid = area.insetBy(dx: landscape ? 6 : 3, dy: 2)
         let shorter: CGFloat = keyboard.page == .letters ? 4 : 0
         let rowHeight = (grid.height - utilities + shorter) / CGFloat(rows.count)
@@ -91,8 +80,6 @@ final class KeyboardViewController: UIInputViewController {
             y += h
         }
         globe.frame = CGRect(x: grid.minX + 12, y: y, width: 44, height: utilities)
-        microphone.frame = CGRect(x: grid.maxX - 56, y: y, width: 44, height: utilities)
-        notice.frame = CGRect(x: grid.minX + 60, y: y, width: max(0, grid.width - 120), height: utilities)
     }
 
     override func textDidChange(_ textInput: UITextInput?) {
@@ -110,7 +97,6 @@ final class KeyboardViewController: UIInputViewController {
         let proxy = textDocumentProxy
         if keyboard.document != proxy.documentIdentifier {
             cancelInput()
-            hideNotice()
         }
         keyboard.focus(document: proxy.documentIdentifier, before: proxy.documentContextBeforeInput)
         switch proxy.keyboardAppearance {
@@ -206,13 +192,4 @@ final class KeyboardViewController: UIInputViewController {
         }
         render()
     }
-
-    @objc private func showNotice() {
-        notice.isHidden = false
-        UIAccessibility.post(notification: .announcement, argument: notice.text)
-        NSObject.cancelPreviousPerformRequests(withTarget: self, selector: #selector(hideNotice), object: nil)
-        perform(#selector(hideNotice), with: nil, afterDelay: 2.3)
-    }
-
-    @objc private func hideNotice() { notice.isHidden = true }
 }

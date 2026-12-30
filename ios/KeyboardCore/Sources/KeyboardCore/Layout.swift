@@ -1,7 +1,7 @@
 public enum Key: Equatable, Sendable {
     case text(String)
     case page(Page)
-    case shift, delete, enter, globe, microphone
+    case shift, delete, enter, globe
 }
 
 public enum Page: Sendable {

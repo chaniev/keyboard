@@ -196,7 +196,7 @@ final class ManualInputTests: XCTestCase {
 
     func testUtilitiesNeverEdit() {
         var field = TestField()
-        for key in [Key.microphone, .enter, .globe] { field.tap(key) }
+        for key in [Key.enter, .globe] { field.tap(key) }
         XCTAssertEqual(field.edits, 0)
         field.tap(.text("п"))
         XCTAssertEqual(field.text, "П")

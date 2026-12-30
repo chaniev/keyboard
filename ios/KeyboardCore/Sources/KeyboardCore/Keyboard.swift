@@ -49,7 +49,6 @@ public struct Keyboard {
         case .page(.symbols): return "#+="
         case .page(.emoji): return "Эмодзи"
         case .globe: return "Сменить клавиатуру"
-        case .microphone: return "Микрофон"
         }
     }
 
@@ -101,7 +100,7 @@ public struct Keyboard {
             // Release can win the race with the hold timer at 420 ms.
             _ = tick(at: time)
             return .insert(label(for: key))
-        case .enter, .microphone, .globe:
+        case .enter, .globe:
             break
         }
         return nil

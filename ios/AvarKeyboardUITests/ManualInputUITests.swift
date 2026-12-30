@@ -94,10 +94,8 @@ final class ManualInputUITests: XCTestCase {
         app.buttons["Удалить"].tap()
         XCTAssertEqual(field.value as? String, "Привет! ")
 
-        app.buttons["Микрофон"].tap()
-        XCTAssertTrue(app.staticTexts["Диктовка отключена"].waitForExistence(timeout: 1.5))
-        XCTAssertEqual(field.value as? String, "Привет! ")
-        capture("Диктовка отключена")
+        // Dictation belongs to iOS. Never start a recording in an automated test.
+        XCTAssertFalse(app.staticTexts["Диктовка отключена"].exists)
         app.buttons["е"].press(forDuration: 0.6)
         XCTAssertEqual(field.value as? String, "Приёвет! ")
         app.buttons["Удалить"].tap()
